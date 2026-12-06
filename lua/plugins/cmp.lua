@@ -15,6 +15,13 @@ return {
     local cmp = require'cmp'
     local luasnip = require'luasnip'
     local capabilities = require('cmp_nvim_lsp').default_capabilities()
+    local cr_confirm_or_fallback = function(fallback)
+      if cmp.visible() and cmp.get_active_entry() then
+        cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false })
+      else
+        fallback()
+      end
+    end
     vim.lsp.config("*", {
       capabilities = capabilities
     })
@@ -45,15 +52,9 @@ return {
         ['<C-Space>'] = cmp.mapping.complete(),
         ['<C-e>'] = cmp.mapping.abort(),
         ["<CR>"] = cmp.mapping({
-          i = function(fallback)
-            if cmp.visible() and cmp.get_active_entry() then
-              cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false })
-            else
-              fallback()
-            end
-          end,
+          i = cr_confirm_or_fallback,
           s = cmp.mapping.confirm({ select = true }),
-          c = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = true }),
+          c = cr_confirm_or_fallback,
         }),
         ["<Tab>"] = cmp.mapping(function(fallback)
           if cmp.visible() then
