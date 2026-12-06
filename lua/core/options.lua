@@ -26,5 +26,7 @@ o.smoothscroll = true
 o.list = true
 
 o.splitkeep = "screen"
+o.splitright = true
+o.splitbelow = true
 
 o.signcolumn = "yes"
