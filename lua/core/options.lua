@@ -23,7 +23,7 @@ o.smartcase = true
 
 o.smoothscroll = true
 
-o.list =true
+o.list = true
 
 o.splitkeep = "screen"
 
