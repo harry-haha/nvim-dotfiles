@@ -16,4 +16,15 @@ o.cursorline = true
 
 o.mouse = "a"
 
-o.termguicolors = true 
+o.termguicolors = true
+
+o.ignorecase = true
+o.smartcase = true
+
+o.smoothscroll = true
+
+o.list =true
+
+o.splitkeep = "screen"
+
+o.signcolumn = "yes"
