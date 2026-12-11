@@ -1,3 +1,10 @@
+local project_dir = vim.fs.root(0, {'gradlew', '.git', 'mvnw'})
+local home = vim.fn.expand('~')
+local project_name = vim.fn.fnamemodify(project_dir, ':p:t')
+local workspace_dir = home .. '/.cache/jdtls/' .. project_name
+if not project_dir or project_dir == '' then
+  workspace_dir = vim.fn.expand('%:p:h') .. '/.jdtls'
+end
 -- See `:help vim.lsp.start` for an overview of the supported `config` options.
 local config = {
   name = "jdtls",
@@ -9,7 +16,9 @@ local config = {
   -- As alternative you could also avoid the `jdtls` wrapper and launch
   -- eclipse.jdt.ls via the `java` executable
   -- See: https://github.com/eclipse/eclipse.jdt.ls#running-from-the-command-line
-  cmd = {"jdtls"},
+  cmd = {"jdtls",
+  '-data', workspace_dir
+  },
 
 
   -- `root_dir` must point to the root of your project.
