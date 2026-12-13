@@ -24,6 +24,9 @@ return {
         end
       end
       cmp.setup({
+        enabled = function()
+          return not vim.tbl_contains({"AgenticInput"}, vim.bo.filetype)
+        end,
         snippet = {
           -- REQUIRED - you must specify a snippet engine
           expand = function(args)
