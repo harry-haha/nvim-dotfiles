@@ -1,4 +1,4 @@
 require("core.options")
 require("core.keymaps")
-require("core.lazy")
 require("core.highlighting")
+require("core.lazy")
