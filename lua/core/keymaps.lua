@@ -13,5 +13,3 @@ keymap.set({"n","v"}, "<leader>nh", ":nohl<CR>")
 keymap.set("n", "<leader>sh", ":split<CR>")
 keymap.set("n", "<leader>sv", ":vsplit<CR>")
 keymap.set("n", "<leader>wc", "<C-w>c")
-
-keymap.set({"n","v"},"<leader>f",':FzfLua<CR>')
