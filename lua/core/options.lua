@@ -30,3 +30,7 @@ o.splitright = true
 o.splitbelow = true
 
 o.signcolumn = "yes"
+
+o.updatetime = 250
+
+vim.diagnostic.config({virtual_lines = { current_line = true }, virtual_text = false})
