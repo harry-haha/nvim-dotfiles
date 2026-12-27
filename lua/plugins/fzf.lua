@@ -1,8 +1,8 @@
-return{
+return {
   "ibhagwan/fzf-lua",
   -- optional for icon support
   dependencies = { "nvim-tree/nvim-web-devicons" },
-  cmd = {"FzfLua"},
+  lazy = false,
   keys = {
     {"<leader>f", "<cmd>FzfLua<CR>", mode = {"n", "v"}}
   },
@@ -11,6 +11,11 @@ return{
   ---@module "fzf-lua"
   ---@type fzf-lua.Config|{}
   ---@diagnostic disable: missing-fields
-  opts = {}
+  opts = {},
   ---@diagnostic enable: missing-fields
+  config = function (_,opts)
+    local fzf = require("fzf-lua")
+    fzf.setup(opts)
+    fzf.register_ui_select()
+  end
 }
