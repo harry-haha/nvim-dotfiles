@@ -26,6 +26,17 @@ return {
         vim.lsp.config("*", {
           capabilities = capabilities
         })
+        vim.lsp.config("arduino_language_server", {
+          capabilities = {
+            textDocument = {
+              completion = {
+                completionItem = {
+                  insertReplaceSupport = false
+                }
+              }
+            }
+          }
+        })
       end
   }
 }
