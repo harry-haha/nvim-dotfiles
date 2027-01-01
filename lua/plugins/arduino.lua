@@ -1,6 +1,7 @@
 return {
   {
     "stevearc/vim-arduino",
+    ft = {"arduino"},
     cmd = {
       "ArduinoAttach",
       "ArduinoChooseBoard",
