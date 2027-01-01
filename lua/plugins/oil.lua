@@ -2,7 +2,11 @@ return {
   'stevearc/oil.nvim',
   ---@module 'oil'
   ---@type oil.SetupOpts
-  opts = {},
+  opts = {
+    view_options = {
+      show_hidden = true
+    }
+  },
   -- Optional dependencies
   -- dependencies = { { "nvim-mini/mini.icons", opts = {} } },
   dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
@@ -10,7 +14,13 @@ return {
   lazy = false,
   keys = {
     {
-      "<leader>e", "<cmd>Oil<CR>", mode = {"n", "v"}
+      "<leader>e", function ()
+        if vim.bo.filetype == "oil" then
+          require("oil").close()
+        else
+          require("oil").open()
+        end
+      end, mode = {"n", "v"}
     }
   }
 }
