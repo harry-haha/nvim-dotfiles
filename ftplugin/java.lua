@@ -1,9 +1,17 @@
 local project_dir = vim.fs.root(0, {'gradlew', '.git', 'mvnw'})
+local root_dir = project_dir
+if not root_dir or root_dir == '' then
+  local file_dir = vim.fn.expand('%:p:h')
+  root_dir = file_dir ~= '' and file_dir or vim.fn.getcwd()
+end
 local home = vim.fn.expand('~')
-local project_name = vim.fn.fnamemodify(project_dir, ':p:t')
-local workspace_dir = home .. '/.cache/jdtls/' .. project_name
-if not project_dir or project_dir == '' then
-  workspace_dir = vim.fn.expand('%:p:h') .. '/.jdtls'
+local workspace_dir
+if project_dir and project_dir ~= '' then
+  local project_name = vim.fn.fnamemodify(project_dir, ':p:t')
+  local project_hash = vim.fn.sha256(project_dir):sub(1, 12)
+  workspace_dir = home .. '/.cache/jdtls/' .. project_name .. '-' .. project_hash
+else
+  workspace_dir = home .. '/.cache/jdtls/' .. vim.fn.sha256(root_dir):sub(1, 12)
 end
 -- See `:help vim.lsp.start` for an overview of the supported `config` options.
 local config = {
@@ -23,7 +31,7 @@ local config = {
 
   -- `root_dir` must point to the root of your project.
   -- See `:help vim.fs.root`
-  root_dir = vim.fs.root(0, {'gradlew', '.git', 'mvnw'}),
+  root_dir = root_dir,
 
 
   -- Here you can configure eclipse.jdt.ls specific settings
